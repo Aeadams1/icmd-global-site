@@ -130,6 +130,7 @@
   }
   .nav-items button:hover{color:hsl(var(--foreground))}
   .nav-items svg{opacity:.6}
+  .nav-items a{text-decoration:none}
   .btn-secondary{
     border-radius:9999px;padding:8px 16px;font:inherit;font-size:14.5px;font-weight:500;
     color:hsl(var(--foreground));cursor:pointer;text-decoration:none;
@@ -257,6 +258,8 @@
     display:inline-block;padding:9px 19px;border-radius:9999px;
     font-size:13px;font-weight:600;color:#fff;
   }
+  .shot-img{display:block;width:100%;height:clamp(210px,23vw,320px);object-fit:cover;object-position:left top;transition:transform .5s cubic-bezier(.25,.1,.25,1)}
+  .bento-card:hover .shot-img{transform:scale(1.03)}
   .halftone{
     position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:radial-gradient(circle,#000 1px,transparent 1px);
@@ -294,6 +297,18 @@
     0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}
   }
   .view-pill em{font-style:normal;font-weight:600}
+
+  /* free guide and reading */
+  .guide-band{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+  .guide-book{position:relative;display:grid;place-items:center;perspective:1500px}
+  .guide-book::before{content:"";position:absolute;width:96%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.38),transparent 62%);filter:blur(18px)}
+  .guide-book img{position:relative;width:min(290px,66vw);height:auto;border-radius:5px 9px 9px 5px;transform:rotateY(-18deg) rotateX(4deg) rotateZ(1.5deg);box-shadow:0 46px 80px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.12);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .guide-book:hover img{transform:rotateY(-6deg) rotateX(2deg)}
+  .reads{display:grid;grid-template-columns:1fr 1fr;margin-top:72px;border-top:1px solid hsl(var(--foreground)/.12)}
+  .reads a{padding:26px 0;border-bottom:1px solid hsl(var(--foreground)/.12);text-decoration:none;color:inherit;font-family:'General Sans',sans-serif;font-size:20px;font-weight:500;letter-spacing:-.01em;transition:color .2s ease}
+  .reads a:nth-child(odd){padding-right:32px}
+  .reads a:nth-child(even){padding-left:32px;border-left:1px solid hsl(var(--foreground)/.12)}
+  .reads a:hover{color:#fcd34d}
 
   /* scroll reveal */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.25,.1,.25,1),transform .85s cubic-bezier(.25,.1,.25,1)}
@@ -344,6 +359,7 @@
   }
   .footer-in a{color:hsl(var(--foreground)/.6);text-decoration:none}
   .footer-in a:hover{color:hsl(var(--foreground))}
+  .footer-links{display:grid;grid-template-columns:repeat(3,auto);gap:12px 36px}
 
   /* sticky mobile call bar */
   .callbar{display:none}
@@ -351,14 +367,17 @@
   @media (max-width:980px){
     .grid-4{grid-template-columns:repeat(2,1fr)}
     .grid-3{grid-template-columns:repeat(2,1fr)}
-    .grid-2,.contact-grid{grid-template-columns:1fr;gap:36px}
+    .grid-2,.contact-grid,.guide-band{grid-template-columns:1fr;gap:36px}
     .span7,.span5,.span12{grid-column:span 12}
     .bento{gap:18px}
   }
   @media (max-width:860px){
     .nav-items{display:none}
     .sec{padding:74px 22px}
-    .grid-4,.grid-3{grid-template-columns:1fr}
+    .grid-4,.grid-3,.reads{grid-template-columns:1fr}
+    .reads a,.reads a:nth-child(odd),.reads a:nth-child(even){padding:22px 0;border-left:none}
+    .guide-book{padding:20px 0}
+    .footer-links{grid-template-columns:1fr 1fr}
     body{padding-bottom:76px}
     .callbar{
       display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;
@@ -538,6 +557,7 @@
           </button></a>
           <a href="#included"><button>What You Get</button></a>
           <a href="#work"><button>Our Work</button></a>
+          <a href="/free-guide"><button>Free Guide</button></a>
           <a href="#contact"><button>Get a Quote
             <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
           </button></a>
@@ -670,21 +690,16 @@
             <div class="dot"></div><div class="dot"></div><div class="dot"></div>
             <div class="shot-url">frttransportinc-junkremoval.com</div>
           </div>
-          <div class="shot-body" style="background:linear-gradient(160deg,rgba(239,68,68,.16),transparent 70%)">
-            <div class="shot-biz">FRT Transport Inc.</div>
-            <div class="shot-svc">Roll-off dumpsters · Cleanouts · Heavy transport</div>
-            <div class="shot-cta" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">Size my dumpster →</div>
-          </div>
-          <div class="halftone"></div>
+          <img class="shot-img" src="/assets/work/precision-junk-removal.webp" width="1200" height="673" alt="Precision Junk Removal homepage" loading="lazy">
         </div>
         <div class="bento-meta">
           <div>
-            <h3>FRT Transport Inc.</h3>
-            <p>Dumpster rental and junk removal in Davenport, Lakeland and Tampa. Their 84 real Google reviews are pulled straight into the page.</p>
+            <h3>Precision Junk Removal</h3>
+            <p>Dumpster rental and junk removal in Davenport, Lakeland and Tampa. The reviews on it are their real ones from Google.</p>
           </div>
           <span class="bento-tag">Junk removal</span>
         </div>
-        <div class="bento-hover"><span class="view-pill">View — <em>FRT Transport Inc.</em> ↗</span></div>
+        <div class="bento-hover"><span class="view-pill">View — <em>Precision Junk Removal</em> ↗</span></div>
       </a>
 
       <a class="bento-card span5 reveal" href="https://www.adamsequities.com" target="_blank" rel="noopener">
@@ -693,12 +708,7 @@
             <div class="dot"></div><div class="dot"></div><div class="dot"></div>
             <div class="shot-url">adamsequities.com</div>
           </div>
-          <div class="shot-body" style="background:linear-gradient(160deg,rgba(245,245,244,.10),transparent 70%)">
-            <div class="shot-biz">Adams Equities</div>
-            <div class="shot-svc">Luxury listings · Off-market access</div>
-            <div class="shot-cta" style="background:linear-gradient(135deg,#fafaf9,#d6d3d1);color:#0c0a09">Schedule Consultation</div>
-          </div>
-          <div class="halftone"></div>
+          <img class="shot-img" src="/assets/work/adams-equities.webp" width="1200" height="673" alt="Adams Equities homepage" loading="lazy">
         </div>
         <div class="bento-meta">
           <div>
@@ -730,6 +740,28 @@
     <p class="sec-lede" style="font-size:18px;max-width:60ch;margin-top:20px">
       You're great at your trade. We make sure the people searching for it find you — and call you instead of the next guy.
     </p>
+  </section>
+
+  <div class="sec-divider"></div>
+
+  <!-- ============================ FREE GUIDE ============================ -->
+  <section class="sec" id="guide">
+    <div class="guide-band">
+      <a class="guide-book" href="/free-guide" aria-label="Get the free guide">
+        <img src="/assets/guide/cover.webp" width="760" height="984" alt="Cover of the free guide, Go after number one on Google for under $50" loading="lazy">
+      </a>
+      <div>
+        <h2>Rather do it yourself? Take our guide.</h2>
+        <p class="sec-lede">How to build your own website, get more reviews and show up on Google for under $50. It's 23 pages and it's free.</p>
+        <a class="btn-secondary liquid-glass cta" href="/free-guide">Get the free guide</a>
+      </div>
+    </div>
+    <div class="reads">
+      <a href="/is-a-website-worth-it">Is a website worth it?</a>
+      <a href="/website-cost">What does a website cost?</a>
+      <a href="/facebook-page-or-website">Facebook page or website?</a>
+      <a href="/show-up-on-google">How to show up on Google</a>
+    </div>
   </section>
 
   <div class="sec-divider"></div>
@@ -776,8 +808,15 @@
 
 <footer>
   <div class="footer-in">
-    <div>© 2026 ICMD Global LLC</div>
-    <a href="tel:4074482323">(407) 448-2323</a>
+    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a></div>
+    <div class="footer-links">
+      <a href="/free-guide">Free guide</a>
+      <a href="/is-a-website-worth-it">Is a website worth it?</a>
+      <a href="/website-cost">What does a website cost?</a>
+      <a href="/facebook-page-or-website">Facebook page or website?</a>
+      <a href="/show-up-on-google">How to show up on Google</a>
+      <a href="/website-design-orlando">Website design in Orlando</a>
+    </div>
   </div>
 </footer>
 
