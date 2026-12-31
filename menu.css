@@ -1,0 +1,61 @@
+/* Top menu for every page, homepage included: the Learn drop-down on computers
+   and the full-screen menu on phones. */
+.hero{z-index:20}
+.hero>header{position:relative;z-index:30}
+.nav-items>a,.drop-btn{
+  font:inherit;font-size:14.5px;color:hsl(40 6% 95%/.9);text-decoration:none;
+  background:none;border:none;cursor:pointer;padding:4px 0;white-space:nowrap;transition:color .2s ease;
+}
+.nav-items>a:hover,.drop-btn:hover,.drop.open .drop-btn{color:#fff}
+.nav-items [aria-current],.drop.here .drop-btn{color:#fcd34d}
+.drop{position:relative}
+.drop-btn{display:flex;align-items:center;gap:5px}
+.drop-btn svg{opacity:.7;transition:transform .2s ease}
+.drop-menu{
+  position:absolute;top:100%;left:50%;width:272px;padding-top:14px;z-index:30;
+  opacity:0;visibility:hidden;transform:translate(-50%,-6px);
+  transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;
+}
+.drop-in{
+  padding:8px;border-radius:18px;background:hsl(258 55% 8%);
+  border:1px solid hsl(40 6% 95%/.14);box-shadow:0 28px 60px rgba(0,0,0,.6),0 0 50px rgba(126,34,206,.22);
+}
+.drop-in a{display:block;padding:12px 14px;border-radius:11px;font-size:15px;line-height:1.35;color:hsl(40 6% 95%/.9);text-decoration:none;transition:background .15s ease,color .15s ease}
+.drop-in a:hover,.drop-in a:focus-visible{background:rgba(168,85,247,.2);color:#fff}
+.drop.open .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+@media (hover:hover){
+  .drop:hover .drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+  .drop:hover .drop-btn svg{transform:rotate(180deg)}
+}
+.drop.open .drop-btn svg{transform:rotate(180deg)}
+
+.menu-btn,.sheet{display:none}
+@media (max-width:1020px){
+  .nav-items{display:none}
+  nav .btn,nav .btn-secondary{margin-left:auto}
+  .menu-btn{
+    display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:-8px;flex:none;
+    background:none;border:none;cursor:pointer;color:#fff;
+  }
+  .menu-btn i{display:block;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease}
+  .menu-btn[aria-expanded=true]{position:relative;z-index:42}
+  .menu-btn[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-btn[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .sheet.open{
+    display:block;position:fixed;inset:0;z-index:40;overflow-y:auto;
+    padding:84px 22px 120px;background-color:hsl(260 87% 3%);
+    background-image:radial-gradient(70% 40% at 85% 0%,rgba(168,85,247,.28),transparent 70%);
+    animation:sheet .2s ease;
+  }
+  @keyframes sheet{from{opacity:0}}
+  .sheet a{
+    display:block;padding:15px 0;text-decoration:none;color:#fff;
+    font-family:'General Sans','Geist',sans-serif;font-size:23px;font-weight:500;letter-spacing:-.015em;line-height:1.25;
+    border-bottom:1px solid hsl(40 6% 95%/.12);
+  }
+  .sheet a[aria-current]{color:#fcd34d}
+  .sheet p{margin:30px 0 4px;font-size:15px;color:hsl(40 6% 95%/.62)}
+  .sheet p~a{font-size:19px}
+}
+@media (max-width:360px){nav .btn,nav .btn-secondary{padding:8px 12px;font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.drop-menu,.drop-btn svg,.menu-btn i{transition:none}.sheet.open{animation:none}}

@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="ICMD Global">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="ICMD Global | Websites That Make Your Phone Ring">
-<meta property="og:description" content="Websites for local businesses that don't have one yet. One flat fee, live within days — hosting handled.">
+<meta property="og:description" content="Websites for local businesses. We'll build your first one or fix the one you have. One flat fee, live within days, hosting handled.">
 <meta property="og:image" content="https://www.icmdglobal.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ICMD Global — websites for local businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ICMD Global | Websites That Make Your Phone Ring">
-<meta name="twitter:description" content="Websites for local businesses that don't have one yet. One flat fee, live within days — hosting handled.">
+<meta name="twitter:description" content="Websites for local businesses. We'll build your first one or fix the one you have. One flat fee, live within days, hosting handled.">
 <meta name="twitter:image" content="https://www.icmdglobal.com/og.png?v=2">
 <meta name="theme-color" content="#07031a">
 <link rel="preload" as="image" href="/assets/hero-space-poster.jpg" fetchpriority="high">
@@ -534,6 +534,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <div class="wrap" id="top">
@@ -552,17 +553,37 @@
           <span class="logo-word">Global</span>
         </a>
         <div class="nav-items">
-          <a href="#how"><button>How It Works
-            <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button></a>
-          <a href="#included"><button>What You Get</button></a>
-          <a href="#work"><button>Our Work</button></a>
-          <a href="/free-guide"><button>Free Guide</button></a>
-          <a href="#contact"><button>Get a Quote
-            <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button></a>
+          <a href="#how">How It Works</a>
+          <a href="#included">What You Get</a>
+          <a href="#work">Our Work</a>
+          <a href="/free-guide">Free Guide</a>
+          <div class="drop">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="learn-menu">Learn
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drop-menu" id="learn-menu"><div class="drop-in">
+              <a href="/is-a-website-worth-it">Is a website worth it?</a>
+              <a href="/website-cost">What does a website cost?</a>
+              <a href="/facebook-page-or-website">Facebook page or website?</a>
+              <a href="/show-up-on-google">How to show up on Google</a>
+            </div></div>
+          </div>
+          <a href="#contact">Get a Quote</a>
         </div>
         <a class="btn-secondary liquid-glass" href="tel:4074482323">Call (407) 448-2323</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu"><i></i><i></i></button>
+        <div class="sheet" id="phone-menu">
+          <a href="#how">How It Works</a>
+          <a href="#included">What You Get</a>
+          <a href="#work">Our Work</a>
+          <a href="/free-guide">Free Guide</a>
+          <a href="#contact">Get a Quote</a>
+          <p>Learn</p>
+          <a href="/is-a-website-worth-it">Is a website worth it?</a>
+          <a href="/website-cost">What does a website cost?</a>
+          <a href="/facebook-page-or-website">Facebook page or website?</a>
+          <a href="/show-up-on-google">How to show up on Google</a>
+        </div>
       </nav>
       <div class="divider"></div>
     </header>
@@ -574,7 +595,7 @@
           <span class="line">They're searching.</span>
           <span class="line">Make sure they <span class="grad">find you</span>.</span>
         </h1>
-        <p class="sub">Websites for local businesses that don't have one yet. One flat fee, live within days — and we handle the hosting so you never think about it again.</p>
+        <p class="sub">Websites for local businesses. We'll build your first one or fix the one you have. One flat fee, live within days, and we handle the hosting.</p>
         <a class="btn-secondary liquid-glass cta" href="#contact">Schedule a Consult</a>
       </div>
     </div>
@@ -808,7 +829,7 @@
 
 <footer>
   <div class="footer-in">
-    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a></div>
+    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a><br><a href="/privacy">Privacy</a></div>
     <div class="footer-links">
       <a href="/free-guide">Free guide</a>
       <a href="/is-a-website-worth-it">Is a website worth it?</a>
@@ -897,5 +918,6 @@
   })();
 
 </script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

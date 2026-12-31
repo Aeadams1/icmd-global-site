@@ -79,6 +79,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <div class="wrap">
@@ -99,9 +100,33 @@
           <a href="/#included">What You Get</a>
           <a href="/#work">Our Work</a>
           <a href="/free-guide">Free Guide</a>
+          <div class="drop here">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="learn-menu">Learn
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drop-menu" id="learn-menu"><div class="drop-in">
+              <a href="/is-a-website-worth-it">Is a website worth it?</a>
+              <a href="/website-cost" aria-current="page">What does a website cost?</a>
+              <a href="/facebook-page-or-website">Facebook page or website?</a>
+              <a href="/show-up-on-google">How to show up on Google</a>
+            </div></div>
+          </div>
           <a href="/#contact">Get a Quote</a>
         </div>
         <a class="btn liquid-glass" href="tel:4074482323">Call (407) 448-2323</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu"><i></i><i></i></button>
+        <div class="sheet" id="phone-menu">
+          <a href="/#how">How It Works</a>
+          <a href="/#included">What You Get</a>
+          <a href="/#work">Our Work</a>
+          <a href="/free-guide">Free Guide</a>
+          <a href="/#contact">Get a Quote</a>
+          <p>Learn</p>
+          <a href="/is-a-website-worth-it">Is a website worth it?</a>
+          <a href="/website-cost" aria-current="page">What does a website cost?</a>
+          <a href="/facebook-page-or-website">Facebook page or website?</a>
+          <a href="/show-up-on-google">How to show up on Google</a>
+        </div>
       </nav>
       <div class="divider"></div>
     </header>
@@ -117,7 +142,7 @@
         <div class="bar"><h3>Do it yourself</h3><b>About $43</b><div class="track"><i class="solo" style="--a:0%;--w:.3%"></i></div></div>
         <div class="bar"><h3>Hire a freelancer</h3><b>$500 to $5,000+</b><div class="track"><i style="--a:3.3%;--w:30%"></i></div></div>
         <div class="bar"><h3>Hire an agency</h3><b>$5,000 to $15,000+</b><div class="track"><i style="--a:33.3%;--w:66.7%"></i></div></div>
-        <p class="src">Do it yourself is your first year, before tax, from <a href="/free-guide">our free guide</a>. The other two are from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" target="_blank" rel="noopener">WP Engine</a>, November 2026.</p>
+        <p class="src">Do it yourself is your first year, before tax, from <a href="/free-guide">our free guide</a>. The other two are from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" target="_blank" rel="noopener">WP Engine</a>, updated December 2026.</p>
       </div></div>
     </div>
   </div>
@@ -153,7 +178,7 @@
           <div><div><h3>Hosting</h3><div class="price">$0 to $50 a month</div></div><p>The place your website lives. If it stops getting paid, the site goes down.</p></div>
           <div><div><h3>Updates</h3><div class="price">$0 to $100+ a month</div></div><p>New hours, new photos, new services, and keeping the software current if your site runs on something like WordPress.</p></div>
         </div>
-        <p class="src">Ranges from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" target="_blank" rel="noopener">WP Engine</a>, November 2026, with GoDaddy’s regular .com price and free hosting from our guide, checked December 24, 2026.</p>
+        <p class="src">Ranges from <a href="https://wpengine.com/blog/how-much-does-a-small-business-website-cost-in-2026/" target="_blank" rel="noopener">WP Engine</a>, updated December 2026, with GoDaddy’s regular .com price and free hosting from our guide, checked December 24, 2026.</p>
       </div>
     </div>
   </section>
@@ -179,7 +204,7 @@
     <div class="close-grid">
       <div>
         <h2>How we charge</h2>
-        <p class="lede">One flat price, and you know it before we build anything. We write it, build it and host it. When something changes, you text us.</p>
+        <p class="lede">Most sites are one flat price, and you know it before we build anything. If yours needs steady work after that, like a hotel with rooms and rates that keep changing, there’s a monthly fee for it. You’ll know that number up front too.</p>
         <a class="phone-lg" href="tel:4074482323">(407) 448-2323</a>
         <p class="hours">Monday to Saturday, or <a class="inline-link" href="/#contact">send us a message</a></p>
       </div>
@@ -201,7 +226,7 @@
 
 <footer>
   <div class="footer-in">
-    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a></div>
+    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a><br><a href="/privacy">Privacy</a></div>
     <div class="footer-links">
       <a href="/free-guide">Free guide</a>
       <a href="/is-a-website-worth-it">Is a website worth it?</a>
@@ -215,5 +240,6 @@
 
 <div class="callbar"><a href="tel:4074482323">Call (407) 448-2323</a></div>
 <script src="/pages.js" defer></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>

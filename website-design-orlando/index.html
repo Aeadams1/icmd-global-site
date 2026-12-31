@@ -95,6 +95,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/menu.css">
 </head>
 <body>
 <div class="wrap">
@@ -115,9 +116,33 @@
           <a href="/#included">What You Get</a>
           <a href="/#work">Our Work</a>
           <a href="/free-guide">Free Guide</a>
+          <div class="drop">
+            <button type="button" class="drop-btn" aria-expanded="false" aria-controls="learn-menu">Learn
+              <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="drop-menu" id="learn-menu"><div class="drop-in">
+              <a href="/is-a-website-worth-it">Is a website worth it?</a>
+              <a href="/website-cost">What does a website cost?</a>
+              <a href="/facebook-page-or-website">Facebook page or website?</a>
+              <a href="/show-up-on-google">How to show up on Google</a>
+            </div></div>
+          </div>
           <a href="/#contact">Get a Quote</a>
         </div>
         <a class="btn liquid-glass" href="tel:4074482323">Call (407) 448-2323</a>
+        <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="phone-menu"><i></i><i></i></button>
+        <div class="sheet" id="phone-menu">
+          <a href="/#how">How It Works</a>
+          <a href="/#included">What You Get</a>
+          <a href="/#work">Our Work</a>
+          <a href="/free-guide">Free Guide</a>
+          <a href="/#contact">Get a Quote</a>
+          <p>Learn</p>
+          <a href="/is-a-website-worth-it">Is a website worth it?</a>
+          <a href="/website-cost">What does a website cost?</a>
+          <a href="/facebook-page-or-website">Facebook page or website?</a>
+          <a href="/show-up-on-google">How to show up on Google</a>
+        </div>
       </nav>
       <div class="divider"></div>
     </header>
@@ -219,7 +244,7 @@
   <section class="sec">
     <h2>Questions we get</h2>
     <div class="faq">
-      <details open><summary>How much is it?</summary><p>One flat fee, and you’ll know what it is before we build anything. If you want to see what websites cost in general, we <a class="inline-link" href="/website-cost">broke that down here</a>.</p></details>
+      <details open><summary>How much is it?</summary><p>One flat fee, and you’ll know what it is before we build anything. If your site needs steady work every month, there’s a monthly fee for that, and you’ll know it up front too. If you want to see what websites cost in general, we <a class="inline-link" href="/website-cost">broke that down here</a>.</p></details>
       <details><summary>How long does it take?</summary><p>Usually a few days once we have your info and photos.</p></details>
       <details><summary>Will I show up on Google?</summary><p>We set the site up so Google can read it and connect it to your Google Business Profile. Nobody can promise you the top spot. Here’s <a class="inline-link" href="/show-up-on-google">what actually moves you up</a>.</p></details>
       <details><summary>I already have a website. Can you redo it?</summary><p>Yes. Send us the link and we’ll tell you what we’d change.</p></details>
@@ -254,7 +279,7 @@
 
 <footer>
   <div class="footer-in">
-    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a></div>
+    <div>© 2026 ICMD Global LLC<br><a href="tel:4074482323">(407) 448-2323</a><br><a href="/privacy">Privacy</a></div>
     <div class="footer-links">
       <a href="/free-guide">Free guide</a>
       <a href="/is-a-website-worth-it">Is a website worth it?</a>
@@ -268,5 +293,6 @@
 
 <div class="callbar"><a href="tel:4074482323">Call (407) 448-2323</a></div>
 <script src="/pages.js" defer></script>
+<script src="/menu.js" defer></script>
 </body>
 </html>
