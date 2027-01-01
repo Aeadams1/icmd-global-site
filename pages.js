@@ -1,12 +1,7 @@
 /* ICMD Global: shared behavior for every page except the homepage. No libraries. */
 (function () {
-  /* ------------------------------------------------------------------
-     EMAIL LIST
-     Paste the Kit form number between the quotes once the Kit account is
-     set up. Until then, signups go to the same Formspree inbox as the
-     homepage form. Either way the visitor lands on the page with the guide.
-  ------------------------------------------------------------------ */
-  var KIT_FORM_ID = '';
+  /* Free guide signups go to the "Free guide" form in Kit (form 10414279).
+     Kit adds the person to the list and emails them the guide. */
 
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,20 +16,17 @@
       msg.textContent = '';
       btn.disabled = true;
       var data = new FormData();
-      var url;
-      if (KIT_FORM_ID) {
-        url = 'https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions';
-        data.append('email_address', email);
-      } else {
-        url = form.action;
-        data.append('email', email);
-        data.append('_subject', 'Free guide signup');
-        data.append('list', 'Free guide');
-      }
-      fetch(url, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      data.append('email_address', email);
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
-          location.href = form.dataset.next;
+          return r.json();
+        })
+        .then(function (d) {
+          if (d.status === 'success') location.href = form.dataset.next;
+          /* Kit sometimes asks a new visitor to prove they're a person first */
+          else if (d.status === 'quarantined' && d.url) location.href = d.url;
+          else throw new Error(d.status);
         })
         .catch(function () {
           btn.disabled = false;
